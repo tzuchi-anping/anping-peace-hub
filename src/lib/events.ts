@@ -1,6 +1,7 @@
 import type { LucideIcon } from "lucide-react";
-import { Calendar, Clock, MapPin, Phone, Sparkles } from "lucide-react";
+import { Calendar, Clock, MapPin, Phone, Sparkles, Store, PartyPopper } from "lucide-react";
 import posterYearEndBlessing from "@/assets/year-end-blessing-2026.jpg";
+import posterLanternMarket from "@/assets/lantern-festival-market-2027.jpg";
 
 // ─── Types ───────────────────────────────────────────────────────────────────
 
@@ -84,6 +85,37 @@ export const UPCOMING_EVENTS: UpcomingEvent[] = [
           "第一場 09:00–10:00｜市南和氣",
           "第二場 11:00–12:00｜市中和氣",
           "第三場 13:30–14:30｜北區和氣",
+        ],
+      },
+    ],
+    actions: [],
+  },
+
+  /* ── 吉羊新春元宵市集 ── */
+  {
+    id: "lantern-festival-market-2027",
+    image: posterLanternMarket,
+    imageAlt: "揚起大愛的風帆・吉羊新春元宵市集海報",
+    imageFit: "contain",
+    badge: { icon: PartyPopper, text: "大愛共善・弘法利生", color: "sage" },
+    title: "吉羊新春元宵市集",
+    subtitle: "揚起大愛的風帆",
+    description:
+      "多樣美味蔬食及自種小農市集，當天現場還有豐富熱鬧的表演節目，廣邀全家老小一起來走春同樂！",
+    meta: [
+      { icon: Calendar, text: "2027/02/21（日）09:00–13:00" },
+      { icon: MapPin, text: "慈濟安平聯絡處（臺南市安平區國平路 211 號）" },
+    ],
+    notices: [
+      {
+        type: "list",
+        titleIcon: Store,
+        title: "市集亮點",
+        items: [
+          "多樣美味蔬食攤位",
+          "自種小農市集",
+          "現場豐富熱鬧的表演節目",
+          "大愛電視台主持人譚艾珍親臨主持",
         ],
       },
     ],
