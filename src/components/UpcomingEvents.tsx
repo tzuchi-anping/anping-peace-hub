@@ -35,6 +35,7 @@ const UpcomingEvents = () => {
   const [api, setApi] = React.useState<CarouselApi>();
   const [current, setCurrent] = React.useState(0);
   const [isPaused, setIsPaused] = React.useState(false);
+  const hasMultiple = UPCOMING_EVENTS.length > 1;
 
   React.useEffect(() => {
     if (!api) return;
@@ -45,10 +46,10 @@ const UpcomingEvents = () => {
   }, [api]);
 
   React.useEffect(() => {
-    if (!api || isPaused) return;
+    if (!api || isPaused || !hasMultiple) return;
     const timer = setInterval(() => api.scrollNext(), 5000);
     return () => clearInterval(timer);
-  }, [api, isPaused]);
+  }, [api, isPaused, hasMultiple]);
 
   return (
     <section
@@ -66,7 +67,7 @@ const UpcomingEvents = () => {
         <div className="max-w-5xl mx-auto">
           <Carousel
             setApi={setApi}
-            opts={{ loop: true, watchResize: true }}
+            opts={{ loop: hasMultiple, watchResize: true }}
             className="w-full"
             onMouseEnter={() => setIsPaused(true)}
             onMouseLeave={() => setIsPaused(false)}
@@ -82,11 +83,16 @@ const UpcomingEvents = () => {
               ))}
             </CarouselContent>
 
-            <CarouselPrevious className="hidden md:inline-flex" />
-            <CarouselNext className="hidden md:inline-flex" />
+            {hasMultiple && (
+              <>
+                <CarouselPrevious className="hidden md:inline-flex" />
+                <CarouselNext className="hidden md:inline-flex" />
+              </>
+            )}
           </Carousel>
 
-          {/* Dot indicators */}
+          {/* Dot indicators（僅在多於一個活動時顯示） */}
+          {hasMultiple && (<>
           <div className="flex justify-center items-center gap-1 mt-6">
             {UPCOMING_EVENTS.map((_, i) => (
               <button
@@ -105,6 +111,7 @@ const UpcomingEvents = () => {
           <p className="text-center text-xs text-muted-foreground/50 mt-2 md:hidden select-none">
             左右滑動切換活動
           </p>
+          </>)}
         </div>
       </div>
     </section>
