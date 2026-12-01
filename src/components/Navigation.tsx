@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { Menu, X, Train } from "lucide-react";
+import { Menu, X } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Link } from "react-router-dom";
 
@@ -45,15 +45,6 @@ const Navigation = () => {
                 {item.title}
               </a>
             ))}
-
-            {/* 慈濟列車 — highlighted nav item */}
-            <Link
-              to="/tzuchi-train"
-              className="ml-1 flex items-center gap-1.5 px-3 py-1.5 text-sm font-semibold text-warm-amber hover:text-warm-amber/80 hover:bg-warm-amber/8 rounded-md transition-all border border-warm-amber/25 hover:border-warm-amber/50"
-            >
-              <Train className="w-3.5 h-3.5" />
-              慈濟列車
-            </Link>
           </div>
 
           {/* Mobile Menu Button */}
@@ -80,14 +71,6 @@ const Navigation = () => {
                 {item.title}
               </a>
             ))}
-            <Link
-              to="/tzuchi-train"
-              className="flex items-center gap-2 px-3 py-2.5 text-sm font-semibold text-warm-amber hover:bg-warm-amber/8 rounded-md transition-colors"
-              onClick={() => setIsOpen(false)}
-            >
-              <Train className="w-4 h-4" />
-              慈濟列車
-            </Link>
           </div>
         )}
       </div>
