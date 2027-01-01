@@ -1,5 +1,5 @@
 import type { LucideIcon } from "lucide-react";
-import { Calendar, Clock, ExternalLink, MapPin, Music, Phone, Sparkles, Store, PartyPopper, Ticket } from "lucide-react";
+import { Calendar, Clock, ExternalLink, MapPin, Music, Phone, Sparkles, Store, PartyPopper, Ticket, Users } from "lucide-react";
 import posterYearEndBlessing from "@/assets/year-end-blessing-2026.jpg";
 import posterLanternMarket from "@/assets/lantern-festival-market-2027.jpg";
 import posterWeiyangConcert from "@/assets/weiyang-concert-2027.jpg";
@@ -133,24 +133,16 @@ export const UPCOMING_EVENTS: UpcomingEvent[] = [
     title: "未・央｜2027 春季原創歌曲發表會",
     subtitle: "我禮讚自己，也歌唱自己。—— 惠特曼《自我之歌》",
     description:
-      "「以歌之名」2027 春季原創歌曲發表會，共兩場演出，其中 3/13 場次於慈濟安平靜思堂免費入場，歡迎蒞臨聆賞。主辦：以歌之名；協辦：臺南市政府文化局。",
+      "歌，是人類最親近的藝術語言之一，而「未央」，是歌中不曾止息的情感，是心中持續流轉的記憶，也是生命裡無盡的探索與追尋。2027年春天，《未．央》將以一首首原創歌曲，傾訴蘊含在生命裡的不同色彩。邀請您走進《未．央》的歌裡，聆聽一首首生命的書寫，感受歌與心之間，無盡的相遇。",
     meta: [
-      { icon: Calendar, text: "2027/03/06（六）、03/13（六）19:00–21:30" },
+      { icon: Calendar, text: "2027/03/13（六）19:00–21:30" },
+      { icon: MapPin, text: "慈濟安平靜思堂（免費入場）" },
+      { icon: Users, text: "主辦：以歌之名｜協辦：臺南市政府文化局" },
     ],
-    notices: [
-      {
-        type: "list",
-        titleIcon: MapPin,
-        title: "演出場次",
-        items: [
-          "3/06（六）台江文化中心劇場｜票價 100 元・OPENTIX 售票・無劃位",
-          "3/13（六）慈濟安平靜思堂｜免費入場",
-        ],
-      },
-    ],
+    notices: [],
     actions: [
       {
-        label: "3/06 場次購票",
+        label: "3/06 台江文化中心場次購票",
         href: "https://www.opentix.life/event/2112027385764003841",
         variant: "warm",
         leadingIcon: Ticket,
